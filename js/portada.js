@@ -53,6 +53,8 @@
       if (i === 0) vis = 1 - smooth(0.6, 0.85, t);
       var dy = (1 - vis) * 26 * (t < 0.5 ? 1 : -1);
       el.style.opacity = vis.toFixed(3);
+      var oculto = vis < 0.05;
+      if (el.inert !== oculto) el.inert = oculto;
       el.style.filter = vis < .98 ? 'blur(' + ((1 - vis) * 8).toFixed(1) + 'px)' : 'none';
       if (i === 0) el.style.transform = 'translate(-50%, calc(-50% + ' + dy.toFixed(1) + 'px)) scale(' + (0.96 + vis * 0.04).toFixed(3) + ')';
       else el.style.transform = 'translateY(' + dy.toFixed(1) + 'px)';

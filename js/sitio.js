@@ -96,6 +96,11 @@
             });
         }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
         document.querySelectorAll('.reveal, .reveal-img, .t-item, [data-count]').forEach(function (el) { io.observe(el); });
+        // con el teclado, lo que recibe el foco se muestra de inmediato aunque esté al borde de la pantalla
+        document.addEventListener('focusin', function (e) {
+            var el = e.target.closest && e.target.closest('.reveal, .reveal-img, .t-item');
+            if (el) el.classList.add('in');
+        });
     }
 
     // 3c. Contadores (12+, 20+…)
